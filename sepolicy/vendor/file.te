@@ -24,6 +24,9 @@ type vendor_thermal_data_file, file_type, data_file_type;
 
 type vendor_audio_cali_file, file_type;
 
+# Torch Control
+type sysfs_torch, sysfs_type, fs_type;
+
 type mdm_tombstone_data_file, data_file_type, file_type;
 
 # Torch
