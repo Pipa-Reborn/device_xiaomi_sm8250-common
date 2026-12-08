@@ -450,6 +450,10 @@ PRODUCT_PACKAGES += \
     android.hardware.thermal-service.qti
 endif
 
+# Touchscreen
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,novatek_nt36532_*.bin,vendor/xiaomi/pipa/proprietary/vendor/firmware,$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware)
+
 # USB
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.qti \
