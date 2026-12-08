@@ -60,6 +60,10 @@ on post-fs
     start vendor.configstore-hal
     start vendor.qti.hardware.display.allocator
 
+    # The kernel may not read persist
+    mkdir /dev/audio_cali 0700 root root
+    copy /mnt/vendor/persist/audio/aw_cali.bin /dev/audio_cali/aw_cali.bin
+
 on early-boot
     # set RLIMIT_MEMLOCK to 64MB
     setrlimit 8 67108864 67108864
