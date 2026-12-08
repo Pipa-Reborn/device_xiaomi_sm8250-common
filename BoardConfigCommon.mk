@@ -181,6 +181,9 @@ ifneq ($(TARGET_IS_TABLET),true)
 ENABLE_VENDOR_RIL_SERVICE := true
 endif
 
+# RIL
+$(call soong_config_set,rmnetctl,old_rmnet_data,true)
+
 # Rootdir
 ifeq ($(TARGET_IS_VAB),true)
 SOONG_CONFIG_XIAOMI_KONA_PARTITION_SCHEME := vab
