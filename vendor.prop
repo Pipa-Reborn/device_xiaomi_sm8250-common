@@ -238,6 +238,10 @@ vendor.power.pasr.enabled=false
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so
 
+# Recovery
+ro.recovery.ui.brightness_dimmed_percent=3
+ro.recovery.ui.brightness_normal_percent=10
+
 # Seamless transfer
 sys.fflag.override.settings_seamless_transfer=true
 
