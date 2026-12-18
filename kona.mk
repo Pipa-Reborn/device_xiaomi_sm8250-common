@@ -105,7 +105,8 @@ PRODUCT_PACKAGES += \
     android.hardware.audio.effect@6.0-impl \
     android.hardware.audio.service \
     android.hardware.bluetooth.audio-impl \
-    android.hardware.soundtrigger@2.3-impl
+    android.hardware.soundtrigger@2.3-impl \
+    sound_trigger.primary.kona
 
 # The display ID ends with the DRM encoder index, which is 2 on 6.12 and was 1
 # on 4.19, the kernel the stock configs are named for.
