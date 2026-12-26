@@ -32,6 +32,10 @@ on early-init
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe --all=/vendor_dlkm/lib/modules/modules.load
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor_dlkm/lib/modules zram
 
+# USB network and serial adapters, which are modules in the GKI
+on property:sys.boot_completed=1
+    exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor_dlkm/lib/modules r8152 rtl8150 asix ax88179_178a aqc111 cdc_ether cdc_ncm cdc-acm ftdi_sio
+
 on init
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
