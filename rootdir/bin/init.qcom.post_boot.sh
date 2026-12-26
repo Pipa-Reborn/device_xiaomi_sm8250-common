@@ -56,34 +56,12 @@ echo 1 > /sys/devices/system/cpu/cpu7/core_ctl/enable
 
 echo 0 > /sys/devices/system/cpu/cpu0/core_ctl/enable
 
-echo 95 95 > /proc/sys/walt/sched_upmigrate
-echo 85 85 > /proc/sys/walt/sched_downmigrate
-echo 100 > /proc/sys/walt/sched_group_upmigrate
-echo 85 > /proc/sys/walt/sched_group_downmigrate
-echo 1 > /proc/sys/walt/sched_walt_rotate_big_tasks
-echo 400000000 > /proc/sys/walt/sched_coloc_downmigrate_ns
-
-echo 0 > /proc/sys/walt/sched_boost
-
 for policy in 0 4 7
 do
-	echo "walt" > /sys/devices/system/cpu/cpufreq/policy$policy/scaling_governor
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy$policy/walt/down_rate_limit_us
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy$policy/walt/up_rate_limit_us
-	echo 1 > /sys/devices/system/cpu/cpufreq/policy$policy/walt/pl
+	echo "schedutil" > /sys/devices/system/cpu/cpufreq/policy$policy/scaling_governor
+	echo 0 > /sys/devices/system/cpu/cpufreq/policy$policy/schedutil/rate_limit_us
 done
-if [ $rev == "2.0" ] || [ $rev == "2.1" ]; then
-	echo 1248000 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
-	echo 1632000 > /sys/devices/system/cpu/cpufreq/policy7/walt/hispeed_freq
-else
-	echo 1228800 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
-	echo 1612800 > /sys/devices/system/cpu/cpufreq/policy7/walt/hispeed_freq
-fi
-echo 1574400 > /sys/devices/system/cpu/cpufreq/policy4/walt/hispeed_freq
 echo 691200 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
-
-echo 1344000 0 0 0 0 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
-echo 120 > /proc/sys/walt/input_boost/input_boost_ms
 
 for llccbw in $bus_dcvs/LLCC/*bwmon-llcc
 do

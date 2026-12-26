@@ -100,6 +100,8 @@ BOARD_KERNEL_CMDLINE += androidboot.fstab_suffix=qcom
 BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
 BOARD_KERNEL_CMDLINE += kpti=off
 BOARD_KERNEL_CMDLINE += sysctl.kernel.firmware_config.force_sysfs_fallback=1
+# android18-7.3 GKI boots with arm64.no32bit_el0, which hides 32-bit support
+BOARD_KERNEL_CMDLINE += id_aa64pfr0.el0=2
 BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_KERNEL_SEPARATED_DTBO := true
@@ -108,7 +110,7 @@ BOARD_RAMDISK_USE_LZ4 := true
 TARGET_KERNEL_PLATFORM_TARGET := kona_perf
 TARGET_KERNEL_SOURCE := vendor/qcom/sm8250
 TARGET_KERNEL_UNSAFE_DDK_HEADERS := true
-TARGET_KERNEL_VERSION := 6.18
+TARGET_KERNEL_VERSION := 7.3
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 262144 # (BOARD_KERNEL_PAGESIZE * 64)
