@@ -1,3 +1,5 @@
+#!/vendor/bin/sh
+
 # Force Fast Charging
 if [ -e /sys/kernel/fast_charge/force_fast_charge ]; then
     chmod 0664 /sys/kernel/fast_charge/force_fast_charge
