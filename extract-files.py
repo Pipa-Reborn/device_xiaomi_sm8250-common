@@ -85,6 +85,7 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 namespace_imports = [
+    'device/xiaomi/sm8250-common',
     'hardware/dolby',
     'hardware/qcom-caf/sm8250-6.12',
     'hardware/qcom-caf/wlan',
