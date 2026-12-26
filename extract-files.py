@@ -32,6 +32,41 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libcrypto_shim.so'),
     'vendor/lib64/mediadrm/libwvdrmengine.so': blob_fixup()
         .add_needed('libcrypto_shim.so'),
+    (
+        'vendor/lib/libacdbloader.so',
+        'vendor/lib/libadsprpc.so',
+        'vendor/lib/libcdsprpc.so',
+        'vendor/lib/libfastcvopt.so',
+        'vendor/lib/libgsl.so',
+        'vendor/lib/libgsl_c2d.so',
+        'vendor/lib/libmdsprpc.so',
+        'vendor/lib/libscveCommon.so',
+        'vendor/lib/libsdsprpc.so',
+        'vendor/lib/libvpplibrary.so',
+        'vendor/lib/libwfdcommonutils_proprietary.so',
+        'vendor/lib/libwfdutils_proprietary.so',
+        'vendor/lib64/hw/vendor.qti.hardware.qteeconnector@1.0-impl.so',
+        'vendor/lib64/libadsprpc.so',
+        'vendor/lib64/libcdsprpc.so',
+        'vendor/lib64/libcdsprpc_system.so',
+        'vendor/lib64/libcpion.so',
+        'vendor/lib64/libfastcvopt.so',
+        'vendor/lib64/libgsl.so',
+        'vendor/lib64/lib-imsvtcore.so',
+        'vendor/lib64/libkeymasterdeviceutils.so',
+        'vendor/lib64/libmdsprpc.so',
+        'vendor/lib64/libQSEEComAPI.so',
+        'vendor/lib64/libscveCommon.so',
+        'vendor/lib64/libsdsprpc.so',
+        'vendor/lib64/libsecureui.so',
+        'vendor/lib64/libspcom.so',
+        'vendor/lib64/libvpplibrary.so',
+    ): blob_fixup()
+        .replace_needed('libion.so', 'libion_heaps.so'),
+    'vendor/etc/seccomp_policy/codec2.vendor.base-arm.policy': blob_fixup()
+        .regex_replace(r'mremap: arg3 == 3\n', 'mremap: arg3 == 3 || arg3 == MREMAP_MAYMOVE\n'),
+    ('vendor/lib/libC2D2.so', 'vendor/lib/libc2d30_bltlib.so'): blob_fixup()
+        .replace_needed('libgsl.so', 'libgsl_c2d.so'),
 }  # fmt: skip
 
 
@@ -51,7 +86,7 @@ lib_fixups: lib_fixups_user_type = {
 
 namespace_imports = [
     'hardware/dolby',
-    'hardware/qcom-caf/sm8250',
+    'hardware/qcom-caf/sm8250-6.12',
     'hardware/qcom-caf/wlan',
     'hardware/xiaomi',
     'vendor/qcom/opensource/commonsys-intf/display',
