@@ -59,7 +59,6 @@ echo 0 > /sys/devices/system/cpu/cpu0/core_ctl/enable
 for policy in 0 4 7
 do
 	echo "schedutil" > /sys/devices/system/cpu/cpufreq/policy$policy/scaling_governor
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy$policy/schedutil/rate_limit_us
 done
 echo 691200 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
 
