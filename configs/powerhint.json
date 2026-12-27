@@ -240,6 +240,19 @@
       "ResetOnInit": true
     },
     {
+      "Name": "TopAppUclampMin",
+      "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
+      "Values": [
+        "50",
+        "35",
+        "0"
+      ],
+      "Comments": [
+        "The little cores have about 31% of the capacity of the prime one"
+      ],
+      "ResetOnInit": true
+    },
+    {
       "Name": "PMQoSCpuDmaLatency",
       "Path": "/dev/cpu_dma_latency",
       "Values": [
@@ -366,6 +379,12 @@
       "Value": "681000"
     },
     {
+      "PowerHint": "INTERACTION",
+      "Node": "TopAppUclampMin",
+      "Duration": 0,
+      "Value": "35"
+    },
+    {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMaxFreq",
       "Duration": 1500,
@@ -448,6 +467,12 @@
       "Node": "L3MinFreq",
       "Duration": 1500,
       "Value": "1612800"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "TopAppUclampMin",
+      "Duration": 1500,
+      "Value": "50"
     },
     {
       "PowerHint": "CAMERA_LAUNCH",
